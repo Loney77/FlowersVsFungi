@@ -26,3 +26,7 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local game results
+/game-results.sqlite3
+/game-results.sqlite3-*

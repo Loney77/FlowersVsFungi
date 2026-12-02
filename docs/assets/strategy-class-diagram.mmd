@@ -1,0 +1,29 @@
+classDiagram
+    direction TB
+    class SpawnStrategy {
+        <<interface>>
+        +next_interval(current_interval) float
+    }
+    class EasySpawnStrategy {
+        +initial_interval: float
+        +next_interval(current_interval) float
+    }
+    class GradualSpawnStrategy {
+        +initial_interval: float
+        +next_interval(current_interval) float
+    }
+    class RushSpawnStrategy {
+        +initial_interval: float
+        +next_interval(current_interval) float
+    }
+    class Game {
+        +spawn_strategy: SpawnStrategy
+        +spawn_interval: float
+        +set_spawn_strategy(strategy)
+        +choose_difficulty(strategy_type)
+        +update_playing()
+    }
+    SpawnStrategy <|.. EasySpawnStrategy
+    SpawnStrategy <|.. GradualSpawnStrategy
+    SpawnStrategy <|.. RushSpawnStrategy
+    Game --> SpawnStrategy : рассчитывает интервал

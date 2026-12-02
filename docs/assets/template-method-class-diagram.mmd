@@ -1,0 +1,23 @@
+classDiagram
+    direction TB
+    class Flower {
+        +update(current_time, mediator)
+        #_action_ready(current_time) bool
+        #_perform_action(mediator) bool
+        #_record_action_time(current_time)
+    }
+    class RoseShooter
+    class SunFlower {
+        #_action_ready(current_time) bool
+        #_perform_action(mediator) bool
+        #_record_action_time(current_time)
+        +draw(screen)
+    }
+    class CombatMediator {
+        <<interface>>
+        +try_shoot(flower) bool
+        +produce_sun()
+    }
+    Flower <|-- RoseShooter
+    Flower <|-- SunFlower
+    Flower ..> CombatMediator : выполняет игровое действие

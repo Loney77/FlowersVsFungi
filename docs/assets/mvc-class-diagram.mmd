@@ -1,0 +1,31 @@
+classDiagram
+    direction TB
+    class Game {
+        +view: PygameGameView
+        +controller: GameController
+        +handle_event(event)
+        +draw()
+    }
+    class GameController {
+        +handle_event(event)
+    }
+    class GameModel {
+        +grid: list
+        +statistics: GameStatistics
+        +state: GameState
+        +try_plant_flower(pos)
+        +choose_difficulty(strategy_type)
+        +update()
+    }
+    class PygameGameView {
+        +screen: Surface
+        +difficulty_menu: DifficultyMenu
+        +draw(model)
+    }
+    GameModel <|-- Game
+    Game --> GameController : передаёт ввод
+    Game --> PygameGameView : запускает отрисовку
+    GameController --> GameModel : вызывает игровые действия
+    GameController --> PygameGameView : определяет нажатую кнопку
+    PygameGameView ..> GameModel : читает данные партии
+

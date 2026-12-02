@@ -1,0 +1,30 @@
+classDiagram
+    direction TB
+    class ResultRepository {
+        <<interface>>
+        +save(result)
+        +best_score() int
+    }
+    class SQLiteResultRepository {
+        +path: Path
+        +save(result)
+        +best_score() int
+    }
+    class GameResult {
+        +run_id: str
+        +score: int
+    }
+    class GameModel {
+        +result_repository: ResultRepository
+        +best_score
+        +update_playing()
+    }
+    class PygameGameView {
+        +draw(model)
+    }
+    ResultRepository <|.. SQLiteResultRepository
+    GameModel --> ResultRepository : сохраняет результат и загружает рекорд
+    GameModel ..> GameResult : формирует результат партии
+    ResultRepository ..> GameResult : принимает при сохранении
+    PygameGameView ..> GameModel : отображает рекорд
+

@@ -1,0 +1,36 @@
+classDiagram
+    direction TB
+    class GameModel {
+        +update_playing()
+        +update()
+        +close()
+    }
+    class ResultSaveQueue {
+        -_jobs: SimpleQueue
+        -_outcomes: SimpleQueue
+        -_worker: Thread
+        +submit(result)
+        +outcomes()
+        +close()
+        -_consume()
+    }
+    class GameResult {
+        +run_id: str
+        +score: int
+    }
+    class ResultSaveOutcome {
+        +result: GameResult
+        +best_score
+        +saved: bool
+    }
+    class ResultRepository {
+        <<interface>>
+        +save(result)
+        +best_score()
+    }
+    GameModel --> ResultSaveQueue : ставит результат в очередь
+    GameModel ..> ResultSaveOutcome : получает итог записи
+    ResultSaveQueue ..> GameResult : принимает задание
+    ResultSaveQueue ..> ResultSaveOutcome : возвращает итог
+    ResultSaveQueue --> ResultRepository : записывает в рабочем потоке
+

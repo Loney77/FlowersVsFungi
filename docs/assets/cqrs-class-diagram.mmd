@@ -1,0 +1,36 @@
+classDiagram
+    direction TB
+    class GameController {
+        +handle_event(event)
+    }
+    class GameModel {
+        +try_plant_flower(pos) bool
+    }
+    class PlantFlowerCommand {
+        +plant_type: str
+        +execute() bool
+    }
+    class PlantingProxy {
+        +place(pos, plant_type) bool
+    }
+    class PlantingReadModel {
+        -_counts: dict
+        +record(plant_type)
+        +get_summary() PlantingSummary
+        +restore(summary)
+    }
+    class PlantingSummary {
+        +rose: int
+        +sunflower: int
+        +empowered_rose: int
+    }
+    class PygameGameView {
+        +draw_planting_summary(summary)
+    }
+    GameController ..> GameModel : передаёт запрос посадки
+    GameModel ..> PlantFlowerCommand : запускает через CommandInvoker
+    PlantFlowerCommand --> PlantingProxy : запрашивает посадку
+    GameModel --> PlantingReadModel : учитывает успешную посадку
+    PygameGameView ..> PlantingReadModel : запрашивает сводку
+    PlantingReadModel ..> PlantingSummary : возвращает
+
