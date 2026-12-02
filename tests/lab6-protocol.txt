@@ -1,0 +1,11 @@
+test_close_event_releases_pygame (test_lab6_desktop.DesktopTests.test_close_event_releases_pygame) ... ok
+test_keyboard_and_mouse_in_game_loop (test_lab6_desktop.DesktopTests.test_keyboard_and_mouse_in_game_loop) ... ok
+test_launch_from_another_directory (test_lab6_desktop.DesktopTests.test_launch_from_another_directory) ... ok
+test_restart_hotkey (test_lab6_desktop.DesktopTests.test_restart_hotkey) ... ok
+test_snapshot_hotkeys (test_lab6_desktop.DesktopTests.test_snapshot_hotkeys) ... ok
+test_window_and_resources (test_lab6_desktop.DesktopTests.test_window_and_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.528s
+
+OK

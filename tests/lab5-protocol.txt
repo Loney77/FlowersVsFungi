@@ -1,0 +1,11 @@
+test_damage_changes_health_and_alive_flag (test_lab5_unit.UnitTests.test_damage_changes_health_and_alive_flag) ... ok
+test_projectile_leaves_screen (test_lab5_unit.UnitTests.test_projectile_leaves_screen) ... ok
+test_shoot_cooldown_boundary (test_lab5_unit.UnitTests.test_shoot_cooldown_boundary) ... ok
+test_statistics_notifies_only_on_changes (test_lab5_unit.UnitTests.test_statistics_notifies_only_on_changes) ... ok
+test_sun_balance_checks_cost (test_lab5_unit.UnitTests.test_sun_balance_checks_cost) ... ok
+test_texture_cache_reuses_matching_size (test_lab5_unit.UnitTests.test_texture_cache_reuses_matching_size) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
